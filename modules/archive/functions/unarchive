@@ -87,7 +87,9 @@ while (( $# > 0 )); do
       || ( (( $+commands[rar] )) \
       && rar x -ad "$1" ) \
       || unar -d "$1" ;;
-    (*.7z) 7za x "$1" ;;
+    (*.7z) ( (( $+commands[7zz] )) \
+      && 7zz x "$1" ) \
+      || 7za x "$1" ;;
     (*.deb)
       mkdir -p "$extract_dir/control"
       mkdir -p "$extract_dir/data"

@@ -49,7 +49,9 @@ while (( $# > 0 )); do
       || ( (( $+commands[rar] )) \
       && rar ${${verbose:+v}:-l} "$1" ) \
       || lsar ${verbose:+-l} "$1" ;;
-    (*.7z) 7za l "$1" ;;
+    (*.7z) ( (( $+commands[7zz] )) \
+      && 7zz l "$1" ) \
+      || 7za l "$1" ;;
     (*)
       print "$0: cannot list: $1" >&2
       success=1
