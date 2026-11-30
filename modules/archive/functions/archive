@@ -64,7 +64,7 @@ case "${archive_name}" in
   (*.tar) tar -cvf "${archive_name}" "${=path_to_archive}" ;;
   (*.zip|*.jar) zip -r "${archive_name}" "${=path_to_archive}" ;;
   (*.rar) rar a "${archive_name}" "${=path_to_archive}" ;;
-  (*.7z) ( (( $+commands[7zz] )) \ 
+  (*.7z) ( (( $+commands[7zz] )) \
     && 7zz a "${archive_name}" "${=path_to_archive}" ) \
     || 7za a "${archive_name}" "${=path_to_archive}" ;;
   (*.gz) print "\n.gz is only useful for single files, and does not capture permissions. Use .tar.gz" ;;
